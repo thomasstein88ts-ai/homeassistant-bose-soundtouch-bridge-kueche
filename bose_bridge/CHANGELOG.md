@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.6.5
+
+- Revert `preset_N_use_icy` flag. Sending empty DIDL-Lite metadata to Bose SoundTouch via UPnP results in a blank screen and does not fallback to parsing stream ICY metadata.
+
+## 1.6.4
+
+- Add optional per-preset `preset_N_use_icy` flag to prefer ICY “StreamTitle” metadata on the speaker (sends empty UPnP metadata instead of DIDL).
+
+## 1.6.3
+
+- Add Home Assistant MQTT-discovery sensors per speaker: WebSocket connectivity, last played preset + timestamp, and last error.
+
+## 1.6.2
+
+- Allow configuring manual preset metadata (`preset_N_name`, `preset_N_favicon`) to override radio-browser results.
+
+## 1.6.1
+
+- Fix add-on options validation when using only `speakers` (root preset fields are now truly optional).
+
+## 1.6.0
+
+- Multi-speaker support via a `speakers` list in add-on configuration (one WebSocket thread per speaker).
+- MQTT command handling now supports multiple devices.
+
+## 1.5.1
+
+- More robust XML parsing for speaker info and preset state (with regex fallback).
+- Sync now restores previous mute/volume state after writing presets.
+- Pinned Python dependency versions in Docker images for reproducible builds.
+
 ## 1.5.0
 
 - **Standalone Docker image** for Home Assistant Container / plain
